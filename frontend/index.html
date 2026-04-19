@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SarkariNiyukti — Grade A & B Govt Jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="tricolor-bar"></div>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="emblem">🇮🇳</div>
+        <div class="header-title">
+          <h1>SarkariNiyukti Portal</h1>
+          <p>Central Government Jobs — Grade A &amp; B</p>
+        </div>
+        <div class="header-links">
+          <a href="#notify">🔔 Alerts</a>
+          <a href="apply-guide.html">📄 How to Apply</a>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by post, ministry, state, keyword..." />
+        <button onclick="searchJobs()">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card"><div class="stat-num orange" id="statActive">—</div><div class="stat-label">Active Vacancies</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="statGradeA">—</div><div class="stat-label">Grade A Posts</div></div>
+      <div class="stat-card"><div class="stat-num green" id="statGradeB">—</div><div class="stat-label">Grade B Posts</div></div>
+      <div class="stat-card"><div class="stat-num red" id="statClosing">—</div><div class="stat-label">Closing This Week</div></div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alertBanner" style="display:none">
+      <span class="alert-icon">📢</span>
+      <span class="alert-text" id="alertText"></span>
+    </div>
+
+    <!-- Smart Filter Panel -->
+    <div class="smart-filter-panel">
+      <div class="filter-panel-title">Smart filters</div>
+
+      <div class="filter-grid">
+
+        <!-- Gender -->
+        <div class="filter-group">
+          <div class="filter-label">Gender eligibility</div>
+          <div class="filter-pills" id="genderPills">
+            <button class="pill active" data-val="" onclick="setPill('genderPills',this)">All</button>
+            <button class="pill" data-val="female" onclick="setPill('genderPills',this)">Female only</button>
+            <button class="pill" data-val="male" onclick="setPill('genderPills',this)">Male only</button>
+            <button class="pill" data-val="any" onclick="setPill('genderPills',this)">Open to all</button>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="filter-group">
+          <div class="filter-label">Minimum qualification</div>
+          <div class="filter-pills" id="eduPills">
+            <button class="pill active" data-val="" onclick="setPill('eduPills',this)">Any</button>
+            <button class="pill" data-val="10th" onclick="setPill('eduPills',this)">10th pass</button>
+            <button class="pill" data-val="12th" onclick="setPill('eduPills',this)">12th / Intermediate</button>
+            <button class="pill" data-val="graduate" onclick="setPill('eduPills',this)">Graduate</button>
+            <button class="pill" data-val="postgraduate" onclick="setPill('eduPills',this)">Post-Graduate</button>
+            <button class="pill" data-val="engineer" onclick="setPill('eduPills',this)">B.E. / B.Tech</button>
+          </div>
+        </div>
+
+        <!-- Grade -->
+        <div class="filter-group">
+          <div class="filter-label">Post grade</div>
+          <div class="filter-pills" id="gradePills">
+            <button class="pill active" data-val="" onclick="setPill('gradePills',this)">All grades</button>
+            <button class="pill" data-val="A" onclick="setPill('gradePills',this)">Grade A</button>
+            <button class="pill" data-val="B" onclick="setPill('gradePills',this)">Grade B</button>
+          </div>
+        </div>
+
+        <!-- Age -->
+        <div class="filter-group">
+          <div class="filter-label">Age relaxation</div>
+          <div class="filter-pills" id="agePills">
+            <button class="pill active" data-val="" onclick="setPill('agePills',this)">All</button>
+            <button class="pill" data-val="sc_st" onclick="setPill('agePills',this)">SC / ST (+5 yrs)</button>
+            <button class="pill" data-val="obc" onclick="setPill('agePills',this)">OBC (+3 yrs)</button>
+            <button class="pill" data-val="pwd" onclick="setPill('agePills',this)">PwD</button>
+            <button class="pill" data-val="exservicemen" onclick="setPill('agePills',this)">Ex-servicemen</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Active filter summary -->
+      <div class="active-filters" id="activeFilterBar" style="display:none">
+        <span class="af-label">Active:</span>
+        <div id="activeFilterTags"></div>
+        <button class="clear-all" onclick="clearAllFilters()">Clear all</button>
+      </div>
+    </div>
+
+    <!-- Board / Ministry tabs -->
+    <div class="filter-section">
+      <div class="section-head">
+        <h2>Board / ministry</h2>
+      </div>
+      <div class="tabs" id="tabsRow">
+        <button class="tab active" data-cat="All" onclick="setTab(this)">All</button>
+        <button class="tab" data-cat="UPSC" onclick="setTab(this)">UPSC</button>
+        <button class="tab" data-cat="SSC" onclick="setTab(this)">SSC</button>
+        <button class="tab" data-cat="Banking" onclick="setTab(this)">Banking</button>
+        <button class="tab" data-cat="Railways" onclick="setTab(this)">Railways</button>
+        <button class="tab" data-cat="Defence" onclick="setTab(this)">Defence</button>
+        <button class="tab" data-cat="PSU" onclick="setTab(this)">PSUs</button>
+      </div>
+    </div>
+
+    <!-- Job Cards -->
+    <div class="jobs-list" id="jobsList">
+      <div class="loading">Loading latest jobs…</div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+
+    <!-- Notification Signup -->
+    <div class="notify-section" id="notify">
+      <h3>Get instant job alerts</h3>
+      <p>We'll email you the moment new Grade A &amp; B posts are announced.</p>
+      <div class="notify-form">
+        <input type="email" id="emailInput" placeholder="Your email address" />
+        <input type="tel" id="phoneInput" placeholder="WhatsApp number (optional)" />
+        <button onclick="subscribeAlerts()">Subscribe Free</button>
+      </div>
+      <div class="category-chips" id="chips">
+        <span class="chip selected" onclick="toggleChip(this)">UPSC</span>
+        <span class="chip selected" onclick="toggleChip(this)">SSC</span>
+        <span class="chip" onclick="toggleChip(this)">Banking</span>
+        <span class="chip" onclick="toggleChip(this)">Railways</span>
+        <span class="chip" onclick="toggleChip(this)">Defence</span>
+        <span class="chip" onclick="toggleChip(this)">PSUs</span>
+        <span class="chip" onclick="toggleChip(this)">State PSC</span>
+        <span class="chip" onclick="toggleChip(this)">Teaching</span>
+      </div>
+      <div id="subscribeMsg" class="subscribe-msg"></div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Data sourced from official sites: upsc.gov.in · ssc.nic.in · ibps.in · rbi.org.in</p>
+    <p>Last updated: <span id="lastUpdated">—</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
